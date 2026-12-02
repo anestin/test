@@ -1,0 +1,33 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-ink: #0f1b2d;
+  --color-paper: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-line: #dde3ea;
+  --color-muted: #5a6577;
+  --color-kori: #2342e8;
+  --color-kori-soft: #e8ecff;
+  --color-verified: #0a8f5b;
+  --color-verified-soft: #dff5ea;
+  --color-stamp: #e8a200;
+  --color-stamp-soft: #fff3d1;
+  --color-danger: #c8372d;
+  --color-danger-soft: #fde7e5;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-kori); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+@keyframes stamp-in { 0% { transform: scale(2.2) rotate(-14deg); opacity: 0 } 70% { transform: scale(.96) rotate(-8deg); opacity: 1 } 100% { transform: scale(1) rotate(-8deg); opacity: 1 } }
+.stamp-in { animation: stamp-in .55s cubic-bezier(.2,.8,.2,1) both; }
